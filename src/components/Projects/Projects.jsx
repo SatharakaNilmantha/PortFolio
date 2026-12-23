@@ -2,13 +2,19 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FaGithub, FaMobileAlt, FaServer, FaShieldAlt, FaVideo,
-  FaRobot, FaCalendarAlt, FaCircle, FaPhone
+  FaRobot, FaCalendarAlt, FaCircle, FaPhone, FaEnvelope,
+  FaChevronDown, FaChevronUp
 } from 'react-icons/fa';
-import { SiSpring, SiReact, SiMysql, SiFirebase, SiWebrtc, SiNodedotjs } from 'react-icons/si';
+import {
+  SiSpring, SiSpringboot, SiApachekafka, SiTailwindcss,
+  SiReact, SiMysql, SiFirebase, SiWebrtc, SiNodedotjs,
+  SiJsonwebtokens, SiPostman
+} from 'react-icons/si';
 import './Projects.css';
 
 // ✅ Image imports — path is correct because Projects.jsx lives in src/components/Projects/
 //    ../../ goes: Projects/ → components/ → src/ → then into assets/
+import stockpulseImg   from '../../assets/stockpulse_dashboard.jpg';
 import healthhubImg    from '../../assets/healthhub_hospital.jpg';
 import petFeederImg    from '../../assets/smart_pet_feeder.jpg';
 import proconnectImg   from '../../assets/proconnect_webrtc.jpg';
@@ -16,6 +22,35 @@ import bookMyDoctorImg from '../../assets/bookmydoctor_app.jpg';
 import mlIdsImg        from '../../assets/ml_intrusion_detection.jpg';
 
 const projects = [
+  {
+    id: 6,
+    title: 'StockPulse – Inventory & Order Management Microservices',
+    period: 'Nov 2026 – Present',
+    status: 'In Progress',
+    category: 'Full-Stack',
+    gradient: 'linear-gradient(135deg, #00f0ff, #007aff)',
+    iconBg: 'linear-gradient(135deg, #00f0ff, #007aff)',
+    icon: <FaServer />,
+    image: stockpulseImg,
+    description: [
+      'Designed a role-based (Admin / Manager / Buyer) microservices system with Eureka, Spring Cloud API Gateway, JWT and database-per-service MySQL, with a React.js + Tailwind CSS frontend.',
+      'Built an event-driven Notification Service with Apache Kafka: order and low-stock events trigger in-app and email notifications, with an append-only delivery audit log and admin retry for failed sends.',
+      'Implemented the Outbox pattern (no order events lost if Kafka is down), idempotent consumers (no duplicate notifications) and retry with backoff.',
+    ],
+    techStack: [
+      { name: 'Spring Boot',   icon: <SiSpringboot /> },
+      { name: 'Spring Cloud',  icon: <SiSpring /> },
+      { name: 'JWT Security',  icon: <SiJsonwebtokens /> },
+      { name: 'Apache Kafka',  icon: <SiApachekafka /> },
+      { name: 'React.js',      icon: <SiReact /> },
+      { name: 'Tailwind CSS',  icon: <SiTailwindcss /> },
+      { name: 'MySQL',          icon: <SiMysql /> },
+      { name: 'JavaMailSender', icon: <FaEnvelope /> },
+      { name: 'Postman',        icon: <SiPostman /> },
+    ],
+    highlights: ['Freelance Project', 'Microservices', 'Event-Driven Kafka', 'Outbox Pattern'],
+    github: '#',
+  },
   {
     id: 1,
     title: 'HealthHub – Smart Hospital Management System',
@@ -148,7 +183,12 @@ const cardVariants = {
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
+  const [expandedIds, setExpandedIds] = useState({});
   const filtered = filter === 'All' ? projects : projects.filter(p => p.category === filter);
+
+  const toggleExpand = (id) => {
+    setExpandedIds(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section className="section projects-section" id="projects">
@@ -192,10 +232,12 @@ export default function Projects() {
         {/* Grid */}
         <motion.div className="projects-grid" layout>
           <AnimatePresence mode="popLayout">
-            {filtered.map((proj, i) => (
+            {filtered.map((proj, i) => {
+              const isExpanded = !!expandedIds[proj.id];
+              return (
               <motion.div
                 key={proj.id}
-                className="proj-card"
+                className={`proj-card${isExpanded ? ' expanded' : ''}`}
                 custom={i}
                 variants={cardVariants}
                 initial="hidden"
@@ -204,16 +246,24 @@ export default function Projects() {
                 layout
                 whileHover={{ y: -6 }}
               >
-                {/* ✅ Project Image Banner — overlay no longer covers the image */}
+                {/* Project Image Banner */}
                 <div className="proj-card-image">
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    className="proj-img"
-                    loading="lazy"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  />
-                  {/* ✅ Removed inline style — CSS gradient fade handles it now */}
+                  {proj.image ? (
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      className="proj-img"
+                      loading="lazy"
+                      onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                    />
+                  ) : (
+                    <div className="proj-img-placeholder" aria-label={`${proj.title} preview pending`}>
+                      <div className="proj-placeholder-icon" style={{ background: proj.iconBg }}>
+                        {proj.icon}
+                      </div>
+                      <span className="proj-placeholder-text">Website Screenshot Coming Soon</span>
+                    </div>
+                  )}
                   <div className="proj-img-overlay" />
                 </div>
 
@@ -230,15 +280,31 @@ export default function Projects() {
                   <h3 className="proj-title">{proj.title}</h3>
                   <p className="proj-period"><FaCalendarAlt /> {proj.period}</p>
 
-                  <ul className="proj-desc">
-                    {proj.description.map((d, j) => (
-                      <li key={j}>
-                        <FaCircle className="proj-desc-dot" />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Collapsible bullet points dropdown */}
+                  {proj.description.length > 0 && (
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          className="proj-details-dropdown"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        >
+                          <ul className="proj-desc proj-desc-extra">
+                            {proj.description.map((d, j) => (
+                              <li key={j}>
+                                <FaCircle className="proj-desc-dot" />
+                                {d}
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  )}
 
+                  {/* Always show highlights & tech stack */}
                   <div className="proj-tags">
                     {proj.highlights.map((h, j) => (
                       <span key={j} className="proj-tag">{h}</span>
@@ -254,6 +320,21 @@ export default function Projects() {
                   </div>
 
                   <div className="proj-links">
+                    {proj.description.length > 0 && (
+                      <button
+                        type="button"
+                        className="proj-toggle-btn"
+                        onClick={() => toggleExpand(proj.id)}
+                        aria-expanded={isExpanded}
+                      >
+                        {isExpanded ? (
+                          <>Show Less <FaChevronUp /></>
+                        ) : (
+                          <>See More <FaChevronDown /></>
+                        )}
+                      </button>
+                    )}
+
                     {proj.github === '#' ? (
                       <span className="proj-link private">
                         <FaGithub /> Private Repository
@@ -271,7 +352,8 @@ export default function Projects() {
                   </div>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 
