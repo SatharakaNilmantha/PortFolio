@@ -4,76 +4,104 @@ import {
   FaBriefcase, FaCalendarAlt, FaCheckCircle, FaChevronDown,
   FaReact, FaNodeJs, FaDocker, FaGithub, FaDatabase, FaServer, FaMicrochip
 } from 'react-icons/fa';
-import { SiSpringboot, SiMysql, SiNginx } from 'react-icons/si';
+import {
+  SiSpring, SiSpringboot, SiSpringsecurity, SiApachekafka,
+  SiTailwindcss, SiExpress, SiGrafana, SiApachejmeter,
+  SiJsonwebtokens, SiMysql, SiNginx
+} from 'react-icons/si';
 import './Experience.css';
 
 const techIcons = {
-  React:        <FaReact />,
-  'Node.js':    <FaNodeJs />,
-  Docker:       <FaDocker />,
-  GitHub:       <FaGithub />,
-  MySQL:        <SiMysql />,
-  'Spring Boot':<SiSpringboot />,
-  Nginx:        <SiNginx />,
-  Microservices:<FaServer />,
-  Biometric:    <FaMicrochip />,
-  MongoDB:      <FaDatabase />,
+  'Node.js':                <FaNodeJs />,
+  'Express.js':             <SiExpress />,
+  'React.js':               <FaReact />,
+  React:                    <FaReact />,
+  'Tailwind CSS':           <SiTailwindcss />,
+  MySQL:                    <SiMysql />,
+  'Spring Boot':            <SiSpringboot />,
+  'Spring Cloud':           <SiSpring />,
+  'Spring Security':        <SiSpringsecurity />,
+  Eureka:                   <FaServer />,
+  Kafka:                    <SiApachekafka />,
+  'Apache Kafka':           <SiApachekafka />,
+  Docker:                   <FaDocker />,
+  Nginx:                    <SiNginx />,
+  JWT:                      <SiJsonwebtokens />,
+  Grafana:                  <SiGrafana />,
+  JMeter:                   <SiApachejmeter />,
+  'Hikvision PushSDK/OTAP': <FaMicrochip />,
+  'ISUP 5.0 (EHome)':       <FaMicrochip />,
+  'ZKTeco iClock':          <FaMicrochip />,
+  'Hikvision API':          <FaMicrochip />,
+  GitHub:                   <FaGithub />,
+  Microservices:            <FaServer />,
+  Biometric:                <FaMicrochip />,
+  MongoDB:                  <FaDatabase />,
 };
 
 const experiences = [
   {
     id: 1,
-    role: 'Software Developer – Junior Associate',
+    role: 'Junior Associate Software Engineer',
     company: 'Cyber Mas Solutions (Pvt) Ltd., Colombo, Sri Lanka',
     period: 'May 2026 – Present',
     type: 'Full-time',
     dotColor: '#00F0FF',
     gradient: 'linear-gradient(90deg, #007AFF, #00F0FF)',
-    tech: ['React', 'Node.js', 'Docker', 'MySQL', 'Nginx', 'Biometric'],
+    tech: [
+      'Node.js', 'Express.js', 'React.js', 'Tailwind CSS', 'MySQL',
+      'Spring Boot', 'Spring Cloud', 'Spring Security', 'Eureka', 'Kafka',
+      'Docker', 'Nginx', 'JWT', 'Hikvision PushSDK/OTAP', 'ISUP 5.0 (EHome)',
+      'ZKTeco iClock',
+    ],
     highlights: [
-      'Maintain and enhance payroll system ensuring stability, performance, and compliance. Optimize queries and improve fingerprint matching via Hikvision API for accurate attendance.',
-      'Develop new features and RESTful APIs with Node.js + Express.js + JWT. Build responsive UI with React.js + Tailwind CSS aligning with business needs.',
-      'Manage deployment with Docker + Nginx. Collaborate with stakeholders as key Junior Associate, continuing development from internship.',
+      'Implemented Spring Boot microservices with Spring Cloud (Eureka, API Gateway) and Spring Security (JWT).',
+      'Maintain the payroll system, optimize MySQL queries, and improve fingerprint matching.',
+      'Built Hikvision device connectivity via PushSDK (OTAP) and ISUP 5.0 (EHome) authentication, heartbeat keep-alive, real-time attendance upload, command acknowledgement, and graceful logout.',
+      'Integrated ZKTeco via iClock push protocol for multi-brand attendance sync, added online/offline tracking, multipart/JSON parsing, and request tracing.',
+      'Develop features and RESTful APIs (Node.js, Express.js, JWT), React.js + Tailwind CSS UI, and manage Docker + Nginx.',
     ],
-    projects: [
-      {
-        name: 'VETAHR Payroll Management System',
-        tech: ['Node.js', 'Express.js', 'React.js', 'MySQL', 'Docker', 'Nginx', 'JWT', 'Hikvision API'],
-        points: [
-          'Maintain and enhance payroll system ensuring stability, performance, and compliance. Optimize queries and improve fingerprint matching via Hikvision API for accurate attendance.',
-          'Develop new features and RESTful APIs with Node.js + Express.js + JWT. Build responsive UI with React.js + Tailwind CSS aligning with business needs.',
-          'Manage deployment with Docker + Nginx. Collaborate with stakeholders as key Junior Associate, continuing development from internship.',
-        ],
-      },
-    ],
+    projects: [],
   },
   {
     id: 2,
-    role: 'Software Developer Intern',
+    role: 'Software Engineer Intern',
     company: 'Cyber Mas Solutions (Pvt) Ltd., Colombo, Sri Lanka',
     period: 'November 2025 – May 2026',
     type: 'Internship',
     dotColor: '#007AFF',
     gradient: 'linear-gradient(90deg, #007AFF, #00F0FF)',
-    tech: ['Spring Boot', 'React', 'Node.js', 'Docker', 'MySQL', 'Nginx', 'Biometric'],
+    tech: [
+      'Spring Boot', 'Spring Cloud', 'Eureka', 'Apache Kafka',
+      'Node.js', 'Express.js', 'React.js', 'Tailwind CSS', 'MySQL',
+      'Docker', 'Nginx', 'Grafana', 'JMeter', 'JWT', 'Hikvision API',
+    ],
     highlights: [],
     projects: [
       {
         name: 'Smart Dispatch System',
-        tech: ['Spring Boot', 'React.js', 'MySQL', 'Docker', 'Nginx', 'Grafana', 'JMeter', 'JWT'],
+        tech: [
+          'Java Spring Boot', 'Spring Cloud', 'Eureka', 'Apache Kafka',
+          'React.js', 'Tailwind CSS', 'MySQL', 'Docker', 'Nginx',
+          'Grafana', 'JMeter', 'JWT',
+        ],
         points: [
-          'Built microservices dispatch platform with barcode generation/scanning for instant package retrieval. Developed React.js + Tailwind CSS frontend consuming REST APIs via Spring Cloud API Gateway.',
-          'Architected Spring Boot microservices with Spring Cloud for service discovery and API gateway. Implemented JWT-based authentication + HTTPS security across all services, with MySQL following database-per-service isolation.',
-          'Deployed via Docker + Nginx on Ubuntu, integrated Grafana for monitoring and tested with Apache JMeter to validate scalability and performance under peak load.',
+          'Built a microservices dispatch platform with barcode generation/scanning for instant package retrieval, developed React.js + Tailwind CSS frontend via Spring Cloud API Gateway.',
+          'Architected Spring Boot microservices with Eureka, API Gateway, and Apache Kafka events.',
+          'Developed SMS module (dispatch/delivery notifications) via Kafka events, secured services with JWT, HTTPS, and database-per-service MySQL.',
+          'Deployed with Docker + Nginx on Ubuntu, monitored with Grafana, and load-tested with JMeter under peak load.',
         ],
       },
       {
         name: 'VETAHR Payroll Management System',
-        tech: ['Node.js', 'Express.js', 'React.js', 'MySQL', 'Docker', 'Nginx', 'JWT', 'Hikvision API'],
+        tech: [
+          'Node.js', 'Express.js', 'React.js', 'Tailwind CSS',
+          'MySQL', 'Docker', 'Nginx', 'JWT', 'Hikvision API',
+        ],
         points: [
-          'Developed automated payroll system handling attendance, leave requests, and payroll processing with ETF/EPF contributions and bank salary transfers. Integrated fingerprint matching via Hikvision API for real-time biometric attendance.',
-          'Built secure RESTful APIs using Node.js + Express.js with JWT-based authentication and authorization. Developed responsive UI with React.js + Tailwind CSS, collaborating in an Agile team environment.',
-          'Deployed stack using Docker + Nginx on cloud infrastructure with managed cloud database, ensuring seamless scalability and reliable performance.',
+          'Developed automated payroll system for attendance, leave, and payroll with ETF/EPF and bank salary transfers, integrated Hikvision fingerprint terminals for real-time attendance.',
+          'Built secure REST APIs (Node.js, Express.js, JWT), responsive React.js + Tailwind CSS UI in an Agile team.',
+          'Deployed with Docker + Nginx on cloud infrastructure with a managed cloud database.',
         ],
       },
     ],
@@ -198,6 +226,11 @@ export default function Experience() {
                                   transition={{ duration: 0.3 }}
                                   style={{ overflow: 'hidden' }}
                                 >
+                                  <div className="exp-proj-tech-full">
+                                    {proj.tech.map(t => (
+                                      <span key={t} className="proj-pill-sm">{t}</span>
+                                    ))}
+                                  </div>
                                   <ul className="exp-project-points">
                                     {proj.points.map((pt, k) => (
                                       <li key={k}>
