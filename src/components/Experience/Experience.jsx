@@ -42,7 +42,7 @@ const techIcons = {
 const experiences = [
   {
     id: 1,
-    role: 'Junior Associate Software Engineer',
+    role: 'Associate Software Engineer',
     company: 'Cyber Mas Solutions (Pvt) Ltd., Colombo, Sri Lanka',
     period: 'May 2026 – Present',
     type: 'Full-time',
