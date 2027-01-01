@@ -123,7 +123,7 @@ export default function About() {
           >
             <p className="about-bio-text">
               I'm <span className="hl">Satharaka Nilmantha</span>, a{' '}
-              <span className="hl">Software Developer – Junior Associate</span> at{' '}
+              <span className="hl">Software Engineer – Associate</span> at{' '}
               <span className="hl">Cyber Mas Solutions (Pvt) Ltd</span> and a passionate
               Computer Engineering undergraduate specializing in{' '}
               <span className="hl">Full-Stack Development</span>, <span className="hl">AI Architecture</span>, and{' '}

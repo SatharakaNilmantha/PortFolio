@@ -384,7 +384,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.p className="hero-desc" variants={itemVariants}>
-            I'm a <strong>Software Developer – Junior Associate</strong> at{' '}
+            I'm a <strong>Software Engineer – Associate</strong> at{' '}
             <strong>Cyber Mas Solutions (Pvt) Ltd</strong> and a passionate{' '}
             <strong>Computer Engineering undergraduate</strong> specializing in building
             innovative, scalable, and efficient digital solutions.

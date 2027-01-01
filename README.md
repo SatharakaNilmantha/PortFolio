@@ -41,7 +41,7 @@
 
 ## 🌌 Overview
 
-This repository hosts the source code for the personal portfolio of **Satharaka Nilmantha**, a Software Developer and Undergraduate Engineer. Built with **React 19**, **Vite 6**, and **Three.js**, the application merges high-performance web architecture with an immersive cyber glassmorphism design system.
+This repository hosts the source code for the personal portfolio of **Satharaka Nilmantha**, a Software Engineer and Undergraduate Engineer. Built with **React 19**, **Vite 6**, and **Three.js**, the application merges high-performance web architecture with an immersive cyber glassmorphism design system.
 
 ---
 
